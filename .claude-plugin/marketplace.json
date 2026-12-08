@@ -3,7 +3,7 @@
   "owner": { "name": "wcpe", "url": "https://github.com/wcpe" },
   "metadata": {
     "description": "WCPE 的 Claude Code 插件市场（组织级，索引各插件，插件代码留各自仓库）",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -23,8 +23,13 @@
     },
     {
       "name": "security-scan",
-      "source": { "source": "url", "url": "https://github.com/wcpe/security-scan.git" },
+      "source": { "source": "url", "url": "https://github.com/wcpe/security-scan-skill.git" },
       "description": "分层代码安全扫描与修复闭环：L1 高危模式快检 / L2 增量变更语义分析 / L3 跨文件跨函数污点数据流追踪 / 全量仓库审计。规则引擎预筛 source·sink·sanitizer 候选点，模型逐条验证攻击者可控性、调用链抵达、净化有效性，只输出带完整传播路径与可核验证据的 findings（Severity / CWE·OWASP / Location），产出 Markdown 与自包含 HTML 报告，用户确认后落地修复、跑测试、复扫确认风险消失。未经用户明确确认不得改动代码。"
+    },
+    {
+      "name": "easy-query",
+      "source": { "source": "url", "url": "https://github.com/wcpe/easy-query-skill.git" },
+      "description": "EasyQuery ORM 技能：覆盖 Java、Kotlin（KSP）与 Spring Boot 的实体映射、代理 DSL 查询、分页、写入、事务、关系查询、拦截器、类型映射和测试；同一套技能可被 Codex、Claude Code 与 Devin 加载。"
     }
   ]
 }

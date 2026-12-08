@@ -44,7 +44,19 @@
       "name": "security-scan",
       "source": {
         "source": "url",
-        "url": "https://github.com/wcpe/security-scan.git"
+        "url": "https://github.com/wcpe/security-scan-skill.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "easy-query",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/wcpe/easy-query-skill.git"
       },
       "policy": {
         "installation": "AVAILABLE",

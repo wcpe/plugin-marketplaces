@@ -1,0 +1,9 @@
+{
+  "allow": [
+    {
+      "path": "README.md",
+      "rule": "email",
+      "reason": "Git SSH 协议示例地址，不是个人邮箱"
+    }
+  ]
+}
