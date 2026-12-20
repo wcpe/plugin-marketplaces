@@ -1,6 +1,9 @@
 {
   "name": "wcpe",
-  "owner": { "name": "wcpe", "url": "https://github.com/wcpe" },
+  "owner": {
+    "name": "wcpe",
+    "url": "https://github.com/wcpe"
+  },
   "metadata": {
     "description": "WCPE 的 Claude Code 插件市场（组织级，索引各插件，插件代码留各自仓库）",
     "version": "1.2.0"
@@ -8,28 +11,51 @@
   "plugins": [
     {
       "name": "sdd-skills",
-      "source": { "source": "url", "url": "https://github.com/wcpe/sdd-skills.git" },
+      "source": {
+        "source": "url",
+        "url": "https://github.com/wcpe/sdd-skills.git"
+      },
       "description": "规格驱动开发（SDD）技能集：2 个脚手架技能（init/retrofit）+ 16 个 sdd-* 迭代工作流技能（拆解/开发/修复/重构/回滚/发布/快照/热修/依赖/文档/同步/治理/验收/PRD 对齐/并行/审查）；Claude Code 下另带斜杠命令(/sdd|/sdd-status…) + 防漂移护栏 hook(提交门/ADR 不可变/文档同步) + MCP(sdd_check_drift)。"
     },
     {
       "name": "mc-testkit",
-      "source": { "source": "url", "url": "https://github.com/wcpe/mc-testkit-skill.git" },
+      "source": {
+        "source": "url",
+        "url": "https://github.com/wcpe/mc-testkit-skill.git"
+      },
       "description": "给 Minecraft 插件对接 mc-testkit 做 E2E 编排与 serve 持久手测：技能 + 斜杠命令(/mc-testkit-init|serve|scenario) + 冻结契约护栏 hook + 只读 MCP server。只走 maven 网络插件、禁 includeBuild。"
     },
     {
       "name": "privacy-guard",
-      "source": { "source": "url", "url": "https://github.com/wcpe/privacy-guard-skill.git" },
+      "source": {
+        "source": "url",
+        "url": "https://github.com/wcpe/privacy-guard-skill.git"
+      },
       "description": "隐私/敏感数据检测：rg+Python 引擎(熵值/Luhn/身份证校验/白名单)扫工作区与 git 全量历史，五大类脱敏分级报告 + 修复指引；Claude Code 下另带斜杠命令(/privacy-scan…) + 提交门护栏 hook(暂存命中 critical 即阻断提交) + MCP(privacy_scan)。只检测不改写。"
     },
     {
       "name": "security-scan",
-      "source": { "source": "url", "url": "https://github.com/wcpe/security-scan-skill.git" },
+      "source": {
+        "source": "url",
+        "url": "https://github.com/wcpe/security-scan-skill.git"
+      },
       "description": "分层代码安全扫描与修复闭环：L1 高危模式快检 / L2 增量变更语义分析 / L3 跨文件跨函数污点数据流追踪 / 全量仓库审计。规则引擎预筛 source·sink·sanitizer 候选点，模型逐条验证攻击者可控性、调用链抵达、净化有效性，只输出带完整传播路径与可核验证据的 findings（Severity / CWE·OWASP / Location），产出 Markdown 与自包含 HTML 报告，用户确认后落地修复、跑测试、复扫确认风险消失。未经用户明确确认不得改动代码。"
     },
     {
       "name": "easy-query",
-      "source": { "source": "url", "url": "https://github.com/wcpe/easy-query-skill.git" },
+      "source": {
+        "source": "url",
+        "url": "https://github.com/wcpe/easy-query-skill.git"
+      },
       "description": "EasyQuery ORM 技能：覆盖 Java、Kotlin（KSP）与 Spring Boot 的实体映射、代理 DSL 查询、分页、写入、事务、关系查询、拦截器、类型映射和测试；同一套技能可被 Codex、Claude Code 与 Devin 加载。"
+    },
+    {
+      "name": "calcite",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/wcpe/calcite-skill.git"
+      },
+      "description": "Calcite Minecraft 客户端驱动与探针开发插件，包含 CLI 使用、Probe 扩展、调试、真机验收、MCP、Hooks 和 Codex/Claude Code Skills。"
     }
   ]
 }
