@@ -75,6 +75,19 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Developer Tools"
+    },
+    {
+      "name": "browser-review",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/wcpe/web-review.git",
+        "path": "./plugins/browser-review"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
     }
   ]
 }

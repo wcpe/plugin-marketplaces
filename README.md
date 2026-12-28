@@ -1,6 +1,8 @@
 # wcpe — Plugin Marketplaces
 
-WCPE 的插件市场索引仓库，当前仓库名为 `plugin-marketplaces`。本仓库同时维护 **Claude Code** 与 **OpenAI Codex** 两类插件市场索引；插件源码仍保留在各自独立仓库中，本仓库只负责声明插件条目和源码仓库地址。
+WCPE 插件市场 1.3.0 为 **Claude Code** 和 **OpenAI Codex** 提供插件索引。两个市场各收录 7 个插件，版本由各插件仓库的清单提供。
+
+安装 `browser-review@wcpe` 前，先按 [Web Review 安装说明](https://github.com/wcpe/web-review#安装)准备 `web-review` 命令、Chromium 和录屏依赖。市场提供技能和 MCP 配置，两个宿主共用本机的命令。
 
 ## 市场索引结构
 
@@ -17,21 +19,24 @@ plugin-marketplaces/
 ## Claude Code 用法
 
 ```bash
-/plugin marketplace add wcpe/plugin-marketplaces      # 加这个市场（一次；wcpe/plugin-marketplaces = 本仓库的 github owner/repo）
+/plugin marketplace add https://github.com/wcpe/plugin-marketplaces.git
 /plugin install sdd-skills@wcpe                       # 装 SDD 规格驱动开发技能集
 /plugin install mc-testkit@wcpe                       # 装 mc-testkit E2E / serve 对接
 /plugin install privacy-guard@wcpe                    # 装隐私/敏感数据检测工具
 /plugin install security-scan@wcpe                    # 装分层代码安全扫描与修复闭环
 /plugin install easy-query@wcpe                       # 装 EasyQuery ORM 开发技能
+/plugin install calcite@wcpe                          # Minecraft 客户端验收
+/plugin install browser-review@wcpe                   # 网页可视化验收
 ```
 
 ## Codex 用法
 
 ```bash
-codex plugin marketplace add <plugin-marketplaces 本地路径>
+codex plugin marketplace add https://github.com/wcpe/plugin-marketplaces.git
+codex plugin add browser-review@wcpe
 ```
 
-添加市场后，在 Codex 插件界面安装 `sdd-skills@wcpe`、`mc-testkit-skill@wcpe`、`privacy-guard@wcpe`、`security-scan@wcpe` 或 `easy-query@wcpe`。
+已有 Git 市场时用 `codex plugin marketplace upgrade wcpe` 刷新索引。其他插件可在 Codex 插件界面安装，也可以将命令中的 `browser-review` 换成下表中的 Codex 插件名。
 
 ## Claude Code 收录的插件
 
@@ -42,6 +47,8 @@ codex plugin marketplace add <plugin-marketplaces 本地路径>
 | `privacy-guard` | [wcpe/privacy-guard-skill](https://github.com/wcpe/privacy-guard-skill) | 隐私/敏感数据检测：工作区与 git 历史扫描、脱敏分级报告、提交门护栏 hook + MCP |
 | `security-scan` | [wcpe/security-scan-skill](https://github.com/wcpe/security-scan-skill) | 分层代码安全扫描与修复闭环：L1/L2/L3/全量四模式，规则预筛 + 模型验证污点链路，产出带证据的 findings 与 HTML 报告，确认后修复并复扫 |
 | `easy-query` | [wcpe/easy-query-skill](https://github.com/wcpe/easy-query-skill) | EasyQuery ORM 技能：Java/Kotlin/Spring Boot 的实体映射、代理 DSL 查询、分页、写入、事务、关系查询、拦截器、类型映射与测试 |
+| `calcite` | [wcpe/calcite-skill](https://github.com/wcpe/calcite-skill) | Minecraft 客户端操作、探针调试和真机可视化验收 |
+| `browser-review` | [wcpe/web-review](https://github.com/wcpe/web-review) | Playwright 与 Chrome DevTools MCP 网页验收、录屏、截图与回放卡片 |
 
 ## Codex 收录的插件
 
@@ -52,8 +59,10 @@ codex plugin marketplace add <plugin-marketplaces 本地路径>
 | `privacy-guard` | [wcpe/privacy-guard-skill](https://github.com/wcpe/privacy-guard-skill) | 隐私/敏感数据检测：工作区与 git 历史扫描、脱敏分级报告、修复指引。 |
 | `security-scan` | [wcpe/security-scan-skill](https://github.com/wcpe/security-scan-skill) | 分层代码安全扫描与修复闭环：L1/L2/L3/全量四模式，规则预筛 + 模型验证污点链路，产出带证据的 findings 与 HTML 报告，确认后修复并复扫。 |
 | `easy-query` | [wcpe/easy-query-skill](https://github.com/wcpe/easy-query-skill) | EasyQuery ORM 技能：覆盖 Java、Kotlin（KSP）与 Spring Boot 的实体、代理 DSL 查询、分页、事务、关系查询、拦截器、类型映射与测试。 |
+| `calcite` | [wcpe/calcite-skill](https://github.com/wcpe/calcite-skill) | Minecraft 客户端操作、探针调试和真机可视化验收 |
+| `browser-review` | [wcpe/web-review](https://github.com/wcpe/web-review) | Playwright 与 Chrome DevTools MCP 网页验收、录屏、截图与回放卡片 |
 
-> 当前收录的 5 个 wcpe 插件均带与功能对应的 Hook 和 MCP；具体工具与拦截规则见各插件仓库 README。
+插件位于仓库子目录时，两份索引均使用 `git-subdir` 和完整 HTTPS 地址。Web Review 的插件目录为 `plugins/browser-review`。
 
 ## 加新 Claude Code 插件
 
@@ -98,7 +107,9 @@ codex plugin marketplace add <plugin-marketplaces 本地路径>
     "mc-testkit@wcpe": true,
     "privacy-guard@wcpe": true,
     "security-scan@wcpe": true,
-    "easy-query@wcpe": true
+    "easy-query@wcpe": true,
+    "calcite@wcpe": true,
+    "browser-review@wcpe": true
   }
 }
 ```
