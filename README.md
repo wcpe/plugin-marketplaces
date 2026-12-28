@@ -1,6 +1,6 @@
 # wcpe — Plugin Marketplaces
 
-WCPE 插件市场 1.3.0 为 **Claude Code** 和 **OpenAI Codex** 提供插件索引。两个市场各收录 7 个插件，版本由各插件仓库的清单提供。
+WCPE 插件市场 1.3.1 为 **Claude Code** 和 **OpenAI Codex** 提供插件索引。两个市场各收录 7 个插件，版本由各插件仓库的清单提供。
 
 从 0.4.0 起，`browser-review@wcpe` 自带录屏、播放器和 MCP 服务，安装插件即可使用，无需全局安装 CLI。宿主需能运行 Node.js 22.12+。首次采集会复用本机工具，缺少兼容组件时需要 npm 和网络。详见 [Web Review 安装说明](https://github.com/wcpe/web-review#安装)。
 
@@ -62,7 +62,7 @@ codex plugin add browser-review@wcpe
 | `calcite` | [wcpe/calcite-skill](https://github.com/wcpe/calcite-skill) | Minecraft 客户端操作、探针调试和真机可视化验收 |
 | `browser-review` | [wcpe/web-review](https://github.com/wcpe/web-review) | Playwright 与 Chrome DevTools MCP 网页验收、录屏、截图与回放卡片 |
 
-插件位于仓库子目录时，两份索引均使用 `git-subdir` 和完整 HTTPS 地址。Web Review 的插件目录为 `plugins/browser-review`。
+Web Review 从 0.5.1 起和 Calcite 一样直接从仓库根目录安装。已安装旧版的用户请先刷新市场索引，再更新 `browser-review@wcpe`。插件名、技能和 MCP 工具名保持不变。
 
 ## 加新 Claude Code 插件
 

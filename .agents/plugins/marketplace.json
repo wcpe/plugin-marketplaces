@@ -79,9 +79,8 @@
     {
       "name": "browser-review",
       "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/wcpe/web-review.git",
-        "path": "./plugins/browser-review"
+        "source": "url",
+        "url": "https://github.com/wcpe/web-review.git"
       },
       "policy": {
         "installation": "AVAILABLE",
