@@ -64,7 +64,7 @@
         "url": "https://github.com/wcpe/web-review.git",
         "path": "plugins/browser-review"
       },
-      "description": "使用 Playwright 或 Chrome DevTools MCP 执行网页验收，生成视频、截图与回放卡片。需先在本机安装 web-review 命令与 Chromium。"
+      "description": "复用 Playwright 和 Chrome DevTools MCP 执行网页验收，内置录屏、截图与回放卡片，无需单独安装 CLI。"
     }
   ]
 }

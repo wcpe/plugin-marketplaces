@@ -2,7 +2,7 @@
 
 WCPE 插件市场 1.3.0 为 **Claude Code** 和 **OpenAI Codex** 提供插件索引。两个市场各收录 7 个插件，版本由各插件仓库的清单提供。
 
-安装 `browser-review@wcpe` 前，先按 [Web Review 安装说明](https://github.com/wcpe/web-review#安装)准备 `web-review` 命令、Chromium 和录屏依赖。市场提供技能和 MCP 配置，两个宿主共用本机的命令。
+从 0.4.0 起，`browser-review@wcpe` 自带录屏、播放器和 MCP 服务，安装插件即可使用，无需全局安装 CLI。宿主需能运行 Node.js 22.12+。首次采集会复用本机工具，缺少兼容组件时需要 npm 和网络。详见 [Web Review 安装说明](https://github.com/wcpe/web-review#安装)。
 
 ## 市场索引结构
 
