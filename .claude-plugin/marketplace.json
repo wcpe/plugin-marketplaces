@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "WCPE 的 Claude Code 插件市场（组织级，索引各插件，插件代码留各自仓库）",
-    "version": "1.3.1"
+    "version": "1.3.2"
   },
   "plugins": [
     {
@@ -15,7 +15,7 @@
         "source": "url",
         "url": "https://github.com/wcpe/sdd-skills.git"
       },
-      "description": "规格驱动开发（SDD）技能集：2 个脚手架技能（init/retrofit）+ 16 个 sdd-* 迭代工作流技能（拆解/开发/修复/重构/回滚/发布/快照/热修/依赖/文档/同步/治理/验收/PRD 对齐/并行/审查）；Claude Code 下另带斜杠命令(/sdd|/sdd-status…) + 防漂移护栏 hook(提交门/ADR 不可变/文档同步) + MCP(sdd_check_drift)。"
+      "description": "规格驱动开发（SDD）技能集：2 个脚手架技能（init/retrofit）+ 16 个 sdd-* 迭代工作流技能（拆解/开发/修复/重构/回滚/发布/快照/热修/依赖/文档/同步/治理/验收/PRD 对齐/并行/审查）；Claude Code 下另带斜杠命令(/sdd|/sdd-status…) + 回合结束时的文档同步提醒 + MCP(sdd_check_drift)。"
     },
     {
       "name": "mc-testkit",
@@ -23,7 +23,7 @@
         "source": "url",
         "url": "https://github.com/wcpe/mc-testkit-skill.git"
       },
-      "description": "给 Minecraft 插件对接 mc-testkit 做 E2E 编排与 serve 持久手测：技能 + 斜杠命令(/mc-testkit-init|serve|scenario) + 冻结契约护栏 hook + 只读 MCP server。只走 maven 网络插件、禁 includeBuild。"
+      "description": "给 Minecraft 插件对接 mc-testkit 做 E2E 编排与 serve 持久手测：技能 + 斜杠命令(/mc-testkit-init|serve|scenario) + 可选契约检查 + 只读 MCP server。只走 maven 网络插件、禁 includeBuild。"
     },
     {
       "name": "privacy-guard",
@@ -31,7 +31,7 @@
         "source": "url",
         "url": "https://github.com/wcpe/privacy-guard-skill.git"
       },
-      "description": "隐私/敏感数据检测：rg+Python 引擎(熵值/Luhn/身份证校验/白名单)扫工作区与 git 全量历史，五大类脱敏分级报告 + 修复指引；Claude Code 下另带斜杠命令(/privacy-scan…) + 提交门护栏 hook(暂存命中 critical 即阻断提交) + MCP(privacy_scan)。只检测不改写。"
+      "description": "隐私/敏感数据检测：rg+Python 引擎(熵值/Luhn/身份证校验/白名单)扫工作区与 git 全量历史，五大类脱敏分级报告 + 修复指引；Claude Code 下另带斜杠命令(/privacy-scan…) + 可选提交检查 + MCP(privacy_scan)。只检测不改写。"
     },
     {
       "name": "security-scan",
@@ -55,7 +55,7 @@
         "source": "url",
         "url": "https://github.com/wcpe/calcite-skill.git"
       },
-      "description": "Calcite Minecraft 客户端驱动与探针开发插件，包含 CLI 使用、Probe 扩展、调试、真机验收、MCP、Hooks 和 Codex/Claude Code Skills。"
+      "description": "Calcite Minecraft 客户端驱动与探针开发插件，包含 CLI 使用、Probe 扩展、调试、真机验收、MCP、会话启动提示和 Codex/Claude Code Skills。"
     },
     {
       "name": "browser-review",
