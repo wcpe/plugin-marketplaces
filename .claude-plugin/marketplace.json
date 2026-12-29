@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "WCPE 的 Claude Code 插件市场（组织级，索引各插件，插件代码留各自仓库）",
-    "version": "1.3.2"
+    "version": "1.4.0"
   },
   "plugins": [
     {
@@ -15,7 +15,7 @@
         "source": "url",
         "url": "https://github.com/wcpe/sdd-skills.git"
       },
-      "description": "规格驱动开发（SDD）技能集：2 个脚手架技能（init/retrofit）+ 16 个 sdd-* 迭代工作流技能（拆解/开发/修复/重构/回滚/发布/快照/热修/依赖/文档/同步/治理/验收/PRD 对齐/并行/审查）；Claude Code 下另带斜杠命令(/sdd|/sdd-status…) + 回合结束时的文档同步提醒 + MCP(sdd_check_drift)。"
+      "description": "20 个规格驱动开发技能和按需检查脚本，覆盖漂移审计、文档同步、ADR 与提交信息。"
     },
     {
       "name": "mc-testkit",
@@ -23,7 +23,7 @@
         "source": "url",
         "url": "https://github.com/wcpe/mc-testkit-skill.git"
       },
-      "description": "给 Minecraft 插件对接 mc-testkit 做 E2E 编排与 serve 持久手测：技能 + 斜杠命令(/mc-testkit-init|serve|scenario) + 可选契约检查 + 只读 MCP server。只走 maven 网络插件、禁 includeBuild。"
+      "description": "Minecraft 真服验收与手工测试指南，支持按需列出 Gradle 任务、读取测试结果、定位模板和检查契约。"
     },
     {
       "name": "privacy-guard",
@@ -31,7 +31,7 @@
         "source": "url",
         "url": "https://github.com/wcpe/privacy-guard-skill.git"
       },
-      "description": "隐私/敏感数据检测：rg+Python 引擎(熵值/Luhn/身份证校验/白名单)扫工作区与 git 全量历史，五大类脱敏分级报告 + 修复指引；Claude Code 下另带斜杠命令(/privacy-scan…) + 可选提交检查 + MCP(privacy_scan)。只检测不改写。"
+      "description": "按需扫描工作区、暂存区和 Git 历史，提供脱敏报告与可选的原生 Git 提交检查。"
     },
     {
       "name": "security-scan",
@@ -39,7 +39,7 @@
         "source": "url",
         "url": "https://github.com/wcpe/security-scan-skill.git"
       },
-      "description": "分层代码安全扫描与修复闭环：L1 高危模式快检 / L2 增量变更语义分析 / L3 跨文件跨函数污点数据流追踪 / 全量仓库审计。规则引擎预筛 source·sink·sanitizer 候选点，模型逐条验证攻击者可控性、调用链抵达、净化有效性，只输出带完整传播路径与可核验证据的 findings（Severity / CWE·OWASP / Location），产出 Markdown 与自包含 HTML 报告，用户确认后落地修复、跑测试、复扫确认风险消失。未经用户明确确认不得改动代码。"
+      "description": "按需执行代码安全预筛、L1 快检、规则查询和暂存检查，支持分层审查及报告。"
     },
     {
       "name": "easy-query",
@@ -47,7 +47,7 @@
         "source": "url",
         "url": "https://github.com/wcpe/easy-query-skill.git"
       },
-      "description": "EasyQuery ORM 技能：覆盖 Java、Kotlin（KSP）与 Spring Boot 的实体映射、代理 DSL 查询、分页、写入、事务、关系查询、拦截器、类型映射和测试；同一套技能可被 Codex、Claude Code 与 Devin 加载。"
+      "description": "EasyQuery 开发指南、文档检索、项目识别和按需代码检查。"
     },
     {
       "name": "calcite",
