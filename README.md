@@ -1,6 +1,6 @@
 # wcpe — Plugin Marketplaces
 
-WCPE 插件市场 1.4.0 为 **Claude Code** 和 **OpenAI Codex** 提供插件索引。两个市场各收录 7 个插件，版本由各插件仓库的清单提供。
+WCPE 插件市场 1.5.0 为 **Claude Code** 和 **OpenAI Codex** 提供插件索引。两个市场各收录 8 个插件，版本由各插件仓库的清单提供。
 
 从 0.4.0 起，`browser-review@wcpe` 自带录屏、播放器和 MCP 服务，安装插件即可使用，无需全局安装 CLI。宿主需能运行 Node.js 22.12+。首次采集会复用本机工具，缺少兼容组件时需要 npm 和网络。详见 [Web Review 安装说明](https://github.com/wcpe/web-review#安装)。
 
@@ -9,6 +9,8 @@ WCPE 插件市场 1.4.0 为 **Claude Code** 和 **OpenAI Codex** 提供插件索
 SDD、mc-testkit、privacy-guard、security-scan 和 EasyQuery 不再注册 Node MCP 或自动工具钩子。原工具入口迁至各技能目录下的 Python 脚本。独立写入客户端设置的旧 MCP 配置需单独清理。mc-testkit 的真实机器人运行依赖仍由具体测试工程决定。
 
 Calcite 和 Web Review 继续提供客户端及浏览器驱动，保留所需 MCP。
+
+`serverprobe-debug-skill` 只在需要时访问已授权的服务端 ServerProbe。安装技能不会部署探针、连接服务器或注册本地 MCP 和 Hook。基础状态查询可选用 Python 3.9+ 标准库。
 
 ## 市场索引结构
 
@@ -33,6 +35,7 @@ plugin-marketplaces/
 /plugin install easy-query@wcpe                       # 装 EasyQuery ORM 开发技能
 /plugin install calcite@wcpe                          # Minecraft 客户端验收
 /plugin install browser-review@wcpe                   # 网页可视化验收
+/plugin install serverprobe-debug-skill@wcpe          # Minecraft 服务器诊断
 ```
 
 ## Codex 用法
@@ -40,6 +43,7 @@ plugin-marketplaces/
 ```bash
 codex plugin marketplace add https://github.com/wcpe/plugin-marketplaces.git
 codex plugin add browser-review@wcpe
+codex plugin add serverprobe-debug-skill@wcpe
 ```
 
 已有 Git 市场时用 `codex plugin marketplace upgrade wcpe` 刷新索引。其他插件可在 Codex 插件界面安装，也可以将命令中的 `browser-review` 换成下表中的 Codex 插件名。
@@ -55,6 +59,7 @@ codex plugin add browser-review@wcpe
 | `easy-query` | [wcpe/easy-query-skill](https://github.com/wcpe/easy-query-skill) | EasyQuery 开发指南、文档检索、项目识别和按需代码检查。 |
 | `calcite` | [wcpe/calcite-skill](https://github.com/wcpe/calcite-skill) | Minecraft 客户端操作、探针调试和真机可视化验收 |
 | `browser-review` | [wcpe/web-review](https://github.com/wcpe/web-review) | Playwright 与 Chrome DevTools MCP 网页验收、录屏、截图与回放卡片 |
+| `serverprobe-debug-skill` | [wcpe/serverprobe-debug-skill](https://github.com/wcpe/serverprobe-debug-skill) | 按需诊断 Minecraft 服务器的 TPS、GC、线程及插件异常 |
 
 ## Codex 收录的插件
 
@@ -67,6 +72,7 @@ codex plugin add browser-review@wcpe
 | `easy-query` | [wcpe/easy-query-skill](https://github.com/wcpe/easy-query-skill) | EasyQuery 开发指南、文档检索、项目识别和按需代码检查。 |
 | `calcite` | [wcpe/calcite-skill](https://github.com/wcpe/calcite-skill) | Minecraft 客户端操作、探针调试和真机可视化验收 |
 | `browser-review` | [wcpe/web-review](https://github.com/wcpe/web-review) | Playwright 与 Chrome DevTools MCP 网页验收、录屏、截图与回放卡片 |
+| `serverprobe-debug-skill` | [wcpe/serverprobe-debug-skill](https://github.com/wcpe/serverprobe-debug-skill) | 按需诊断 Minecraft 服务器的 TPS、GC、线程及插件异常 |
 
 Web Review 从 0.5.1 起和 Calcite 一样直接从仓库根目录安装。已安装旧版的用户请先刷新市场索引，再更新 `browser-review@wcpe`。插件名、技能和 MCP 工具名保持不变。
 
@@ -115,7 +121,8 @@ Web Review 从 0.5.1 起和 Calcite 一样直接从仓库根目录安装。已�
     "security-scan@wcpe": true,
     "easy-query@wcpe": true,
     "calcite@wcpe": true,
-    "browser-review@wcpe": true
+    "browser-review@wcpe": true,
+    "serverprobe-debug-skill@wcpe": true
   }
 }
 ```

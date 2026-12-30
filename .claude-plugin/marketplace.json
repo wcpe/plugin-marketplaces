@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "WCPE 的 Claude Code 插件市场（组织级，索引各插件，插件代码留各自仓库）",
-    "version": "1.4.0"
+    "version": "1.5.0"
   },
   "plugins": [
     {
@@ -64,6 +64,14 @@
         "url": "https://github.com/wcpe/web-review.git"
       },
       "description": "复用 Playwright 和 Chrome DevTools MCP 执行网页验收，内置录屏、截图与回放卡片，无需单独安装 CLI。"
+    },
+    {
+      "name": "serverprobe-debug-skill",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/wcpe/serverprobe-debug-skill.git"
+      },
+      "description": "按需诊断已授权的 Minecraft 服务器，读取 ServerProbe 状态、分析 TPS、线程和日志，区分 Folia 全局与区域指标。无常驻客户端。"
     }
   ]
 }
