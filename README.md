@@ -1,6 +1,6 @@
 # wcpe — Plugin Marketplaces
 
-WCPE 插件市场 1.5.0 为 **Claude Code** 和 **OpenAI Codex** 提供插件索引。两个市场各收录 8 个插件，版本由各插件仓库的清单提供。
+WCPE 插件市场为 **Claude Code** 和 **OpenAI Codex** 提供插件索引。Claude Code 市场 1.5.0 收录 8 个插件，Codex 市场收录 9 个插件。插件版本由各插件仓库的清单提供。
 
 从 0.4.0 起，`browser-review@wcpe` 自带录屏、播放器和 MCP 服务，安装插件即可使用，无需全局安装 CLI。宿主需能运行 Node.js 22.12+。首次采集会复用本机工具，缺少兼容组件时需要 npm 和网络。详见 [Web Review 安装说明](https://github.com/wcpe/web-review#安装)。
 
@@ -11,6 +11,8 @@ SDD、mc-testkit、privacy-guard、security-scan 和 EasyQuery 不再注册 Node
 Calcite 和 Web Review 继续提供客户端及浏览器驱动，保留所需 MCP。
 
 `serverprobe-debug-skill` 只在需要时访问已授权的服务端 ServerProbe。安装技能不会部署探针、连接服务器或注册本地 MCP 和 Hook。基础状态查询可选用 Python 3.9+ 标准库。
+
+`mcbot-skill` 仅在 Codex 市场收录。运行机器人需另备 [mcbot](https://github.com/wcpe/mcbot)，可用 Python 3.9+ 标准库离线检查版本和 IPC 握手。插件不会自动连接服务器或注册 MCP 和 Hook。
 
 ## 市场索引结构
 
@@ -44,6 +46,7 @@ plugin-marketplaces/
 codex plugin marketplace add https://github.com/wcpe/plugin-marketplaces.git
 codex plugin add browser-review@wcpe
 codex plugin add serverprobe-debug-skill@wcpe
+codex plugin add mcbot-skill@wcpe
 ```
 
 已有 Git 市场时用 `codex plugin marketplace upgrade wcpe` 刷新索引。其他插件可在 Codex 插件界面安装，也可以将命令中的 `browser-review` 换成下表中的 Codex 插件名。
@@ -67,6 +70,7 @@ codex plugin add serverprobe-debug-skill@wcpe
 |---|---|---|
 | `sdd-skills` | [wcpe/sdd-skills](https://github.com/wcpe/sdd-skills) | 20 个规格驱动开发技能和按需检查脚本，覆盖漂移审计、文档同步、ADR 与提交信息。 |
 | `mc-testkit-skill` | [wcpe/mc-testkit-skill](https://github.com/wcpe/mc-testkit-skill) | Minecraft 真服验收与手工测试指南，支持按需列出 Gradle 任务、读取测试结果、定位模板和检查契约。 |
+| `mcbot-skill` | [wcpe/mcbot-skill](https://github.com/wcpe/mcbot-skill) | Minecraft 无头客户端离线预检、测试服登录、IPC 动作编排与结果判读 |
 | `privacy-guard` | [wcpe/privacy-guard-skill](https://github.com/wcpe/privacy-guard-skill) | 按需扫描工作区、暂存区和 Git 历史，提供脱敏报告与可选的原生 Git 提交检查。 |
 | `security-scan` | [wcpe/security-scan-skill](https://github.com/wcpe/security-scan-skill) | 按需执行代码安全预筛、L1 快检、规则查询和暂存检查，支持分层审查及报告。 |
 | `easy-query` | [wcpe/easy-query-skill](https://github.com/wcpe/easy-query-skill) | EasyQuery 开发指南、文档检索、项目识别和按需代码检查。 |
